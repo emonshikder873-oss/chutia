@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-Page Demo</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Inter font and smooth transitions */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+        .page-content {
+            transition: opacity 0.3s ease-in-out;
+        }
+    </style>
+    <script>
+        // JavaScript function to toggle the visibility of the two "pages"
+        function showPage(pageId) {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+            const btn1 = document.getElementById('btn1');
+            const btn2 = document.getElementById('btn2');
+
+            // Toggle visibility classes
+            if (pageId === 'page1') {
+                page1.classList.remove('hidden');
+                page2.classList.add('hidden');
+
+                // Update button styles
+                btn1.classList.remove('bg-gray-100', 'text-gray-600');
+                btn1.classList.add('bg-indigo-600', 'text-white');
+
+                btn2.classList.remove('bg-indigo-600', 'text-white');
+                btn2.classList.add('bg-gray-100', 'text-gray-600');
+
+            } else {
+                page1.classList.add('hidden');
+                page2.classList.remove('hidden');
+
+                // Update button styles
+                btn1.classList.remove('bg-indigo-600', 'text-white');
+                btn1.classList.add('bg-gray-100', 'text-gray-600');
+
+                btn2.classList.remove('bg-gray-100', 'text-gray-600');
+                btn2.classList.add('bg-indigo-600', 'text-white');
+            }
+        }
+
+        // Initialize the page view on load
+        window.onload = () => showPage('page1');
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 sm:p-8 flex justify-center">
+
+    <div class="w-full max-w-4xl bg-white shadow-xl rounded-xl overflow-hidden">
+
+        <!-- Header and Navigation -->
+        <header class="bg-white border-b border-gray-200 p-4 sm:p-6">
+            <h1 class="text-3xl font-extrabold text-gray-900 mb-4">শ্রী শ্রী চুতিয়া ঘামদেবোতা</h1>
+            
+            <!-- Navigation Buttons -->
+            <nav class="flex space-x-4">
+                <button id="btn1" onclick="showPage('page1')" 
+                        class="px-6 py-2 text-sm font-semibold rounded-lg transition duration-150 ease-in-out shadow-md">
+                    ঘামের রাজ্ 1
+                </button>
+                <button id="btn2" onclick="showPage('page2')" 
+                        class="px-6 py-2 text-sm font-semibold rounded-lg transition duration-150 ease-in-out shadow-md bg-gray-100 text-gray-600 hover:bg-gray-200">
+                    ঘামের রাজ্ 2
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="p-6 sm:p-8">
+
+            <!-- PAGE 1: The Picture Page (Visible by default) -->
+            <div id="page1" class="page-content">
+                <h2 class="text-2xl font-bold text-indigo-700 mb-4">চুতিয়া পেজ1!</h2>
+                <p class="text-gray-600 mb-6">ঘামের রাজ্য আপনাদের স্বাগতম.</p>
+                
+                <div class="mt-8 bg-indigo-100 p-4 rounded-lg shadow-inner">
+                    <h3 class="text-xl font-semibold text-indigo-800 mb-3">Our Featured Image</h3>
+                    
+                    <!-- 
+                        I've changed the source (src) to a link that provides a random scenic image. 
+                        To use your own image, replace "https://picsum.photos/800/500" with your image URL.
+                    -->
+                    <img src="https://i.imgur.com/Fmc40wS.jpeg" 
+                         alt="A beautiful, randomly generated scenic image."
+                         class="w-full h-auto rounded-lg shadow-lg border-4 border-indigo-300">
+                </div>
+            </div>
+
+            <!-- PAGE 2: The Detail Page (Hidden by default) -->
+            <div id="page2" class="page-content hidden">
+                <h2 class="text-2xl font-bold text-green-700 mb-4">You've reached Page 2!</h2>
+                <p class="text-gray-600 mb-6">This section is perfect for longer descriptions, text, or additional details not found on the image page.</p>
+
+                <div class="mt-8 bg-green-100 p-6 rounded-lg shadow-inner">
+                    <h3 class="text-xl font-semibold text-green-800 mb-3">Key Details and Features</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700 ml-4">
+                        <li>This layout is built using a single HTML file.</li>
+                        <li>Tailwind CSS ensures it looks great on mobile and desktop.</li>
+                        <li>Navigation is handled efficiently with a small JavaScript function.</li>
+                        <li>The overall design is clean and easy to read.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-gray-100 p-4 text-center text-sm text-gray-500 border-t border-gray-200">
+            &copy; 2025 শ্রী শ্রী চুতিয়া ঘামদেবোতা. All rights reserved.
+        </footer>
+    </div>
+
+</body>
+</html>
